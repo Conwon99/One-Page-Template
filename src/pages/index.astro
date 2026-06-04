@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation';
+import ServicePageHero from '../components/ServicePageHero';
+import HomepageContent from '../components/HomepageContent';
+import AboutUs from '../components/AboutUs';
+import ServicesGrid from '../components/ServicesGrid';
+import ServiceAreas from '../components/ServiceAreas';
+import Gallery from '../components/Gallery';
+import FAQ from '../components/FAQ';
+import ContactSection from '../components/ContactSection';
+import Footer from '../components/Footer';
+import ScrollDepthTracker from '../components/ScrollDepthTracker';
+import { faqItems, homepageHero, homepageMeta } from '../content/site';
+import { googleReviewsBand } from '../content/servicePageReviews';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqItems.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<Layout title={homepageMeta.title} description={homepageMeta.description} hideScrollbar={true}>
+  <!-- FAQ Schema for SEO -->
+  <script type="application/ld+json" set:html={`${JSON.stringify(faqSchema)}`} />
+  
+  <main class="min-h-screen">
+    <ScrollDepthTracker client:load />
+    <Navigation client:load />
+    <ServicePageHero
+      client:load
+      sectionId="hero"
+      titleStyle="home"
+      quoteTrackingSource="hero_quote_button"
+      backgroundImage={homepageHero.backgroundImage}
+      heroH1={homepageHero.heroH1}
+      heroLead={homepageHero.heroLead}
+      reviewCount={googleReviewsBand.summary.reviewCount}
+      reviewLink={googleReviewsBand.summary.reviewCountLink}
+    />
+    <AboutUs client:load />
+    <ServicesGrid client:load />
+    <Gallery client:load />
+    <ServiceAreas client:load />
+    <FAQ client:load />
+    <ContactSection client:load />
+    <HomepageContent client:load className="border-t border-green-600/15 bg-[hsl(var(--background))]" />
+    <ContactSection client:load sectionId="contact-cta-bottom" ctaTrackingSource="contact_section_bottom_button" />
+    <Footer client:load />
+  </main>
+  
+  <script>
+    // Handle hash navigation when coming from other pages
+    const handleHashNavigation = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const elementId = hash.substring(1);
+        const element = document.getElementById(elementId);
+        if (element) {
+          setTimeout(() => {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        }
+      }
+    };
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', handleHashNavigation);
+    } else {
+      handleHashNavigation();
+    }
+    
+    window.addEventListener('hashchange', handleHashNavigation);
+  </script>
+</Layout>
+

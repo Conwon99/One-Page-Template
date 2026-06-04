@@ -1,0 +1,10 @@
+# Astro static site - no SPA redirects needed
+# All pages are pre-generated as static HTML files
+
+# Legacy flat pages removed in favour of /[location]/ dynamic routes
+/ayrshire    /locations    301
+/ayrshire/   /locations/   301
+
+# Ensure proper handling of static assets
+/robots.txt      /robots.txt   200
+/favicon.ico     /favicon.ico  200

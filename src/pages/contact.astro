@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
+import ServicePageContactSplit from '../components/ServicePageContactSplit';
+import { SERVICES } from '../data/services';
+import { SITE_ORIGIN } from '../constants/site';
+
+const title = "Contact Us | RB Joinery - Get Your Free Quote";
+const description = "Contact RB Joinery for joinery and building services in Ayrshire and Glasgow. Get a free quote for extensions, lofts, kitchens, and home improvements.";
+const canonical = `${SITE_ORIGIN}/contact/`;
+
+/** Use the first service image as the contact form block background. */
+const contactBackgroundImage = SERVICES[0].image;
+---
+
+<Layout title={title} description={description} canonical={canonical} hideScrollbar={true}>
+  <Navigation client:load />
+
+  <div class="flex min-h-dvh flex-col pt-16">
+    <main class="flex flex-1 flex-col">
+      <section class="px-4 pt-16 md:pt-20">
+        <div class="container mx-auto max-w-4xl text-center">
+          <h1 class="font-display text-4xl font-bold text-[hsl(var(--asphalt-grey))] md:text-5xl">
+            Contact Us
+          </h1>
+          <p class="mt-4 text-lg text-[hsl(var(--asphalt-grey))] md:text-xl">
+            Get in touch for your free, no-obligation quote.
+          </p>
+        </div>
+      </section>
+
+      <ServicePageContactSplit
+        client:load
+        backgroundImage={contactBackgroundImage}
+        heading="Get in touch for your free, no-obligation quote"
+        serviceLabel="Contact"
+        sectionId="contact"
+        compact={true}
+      />
+
+      <section class="bg-white px-4 py-14 border-t border-gray-100">
+        <div class="container mx-auto max-w-4xl space-y-5 text-base leading-relaxed text-gray-700 md:text-lg">
+          <h2 class="font-display text-3xl font-bold text-gray-900 md:text-4xl">
+            What to include in your enquiry
+          </h2>
+          <p>
+            The more detail you can give us, the easier it is to point you to the right next step. If you already know the type of work you need, mention whether it is a house extension, loft conversion, garden room, kitchen installation, bathroom fitting, door fitting, or general home improvement job.
+          </p>
+          <p>
+            It also helps to include your postcode, a rough idea of the size of the project, and any timing requirements. We work across towns including Ayr, Glasgow, Kilmarnock, Irvine, and the wider Ayrshire area, so let us know your location and we'll confirm local service coverage.
+          </p>
+          <p>
+            If you are still at the planning stage, that is fine too. We can talk through the most relevant option for your home, explain whether your idea is likely to suit your property, and let you know what information is useful before a site visit. Clear first contact usually leads to faster quoting and a smoother start once work is booked in.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <Footer client:load />
+  </div>
+</Layout>
